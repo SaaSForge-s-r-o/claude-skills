@@ -1,10 +1,14 @@
+# NOTE: absolute paths from the machine that produced this run were
+# replaced with <repo> before publication. Findings, counts, ordering and
+# exit code are otherwise unmodified from the first run.
+
 Validating: .
 
-/Users/petrmacek/git-mirrors/claude-skills/plugins/hugo-blog/.claude-plugin/plugin.json:1:0 warning: Missing or invalid recommended field: version
+<repo>/plugins/hugo-blog/.claude-plugin/plugin.json:1:0 warning: Missing or invalid recommended field: version
      1 | {
        | ^
 
-/Users/petrmacek/git-mirrors/claude-skills:1:0 info: No tool or spec versions pinned. Version-dependent rules will use default assumptions.
+<repo>:1:0 info: No tool or spec versions pinned. Version-dependent rules will use default assumptions.
 
 ------------------------------------------------------------
 Found 0 errors, 1 warning
