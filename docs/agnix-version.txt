@@ -1,0 +1,80 @@
+agnix 0.52.2
+
+Validate agent specifications across Claude Code, Cursor, Codex, and beyond.
+
+Validates: Skills • MCP • Hooks • Memory • Plugins
+
+Usage: agnix [OPTIONS] [PATHS]... [COMMAND]
+
+Commands:
+  validate   Validate agent configs
+  init       Initialize config file
+  eval       Evaluate rule efficacy against labeled test cases
+  explain    Explain a validation rule by ID
+  telemetry  Manage telemetry settings (opt-in usage analytics)
+  schema     Output JSON Schema for configuration files
+  tools      Check or detect tool versions against `.tool_versions` in `.agnix.toml`
+  help       Print this message or the help of the given subcommand(s)
+
+Arguments:
+  [PATHS]...
+          Paths to validate (defaults to current directory).
+          
+          Accepts one or more files or directories. When multiple paths are passed (e.g. from a pre-commit hook), only those paths are checked instead of the full project walk.
+          
+          [default: .]
+
+Options:
+  -s, --strict
+          Strict mode (treat warnings as errors)
+
+  -t, --target <TARGET>
+          Target tool (generic, claude-code, cursor, codex, kiro)
+          
+          [default: generic]
+          [possible values: generic, claude-code, cursor, codex, kiro]
+
+  -c, --config <CONFIG>
+          Config file path
+
+  -v, --verbose
+          Verbose output
+
+      --fix
+          Apply automatic fixes marked safe
+
+      --dry-run
+          Show what would be fixed without modifying files
+
+      --fix-safe
+          Apply only safe (HIGH certainty) fixes
+
+      --fix-unsafe
+          Apply all fixes, including medium and LOW-confidence ones
+
+      --show-fixes
+          Show proposed fixes inline in text output
+
+      --format <FORMAT>
+          Output format (text, json, sarif, or github)
+          
+          [default: text]
+          [possible values: text, json, sarif, github]
+
+  -w, --watch
+          Watch mode - re-validate on file changes
+
+      --locale <LOCALE>
+          Set output locale (e.g., en, es, zh-CN)
+
+      --list-locales
+          List supported locales and exit
+
+      --max-files <MAX_FILES>
+          Maximum number of files to validate (security limit) Default: 10,000. Set to 0 to disable the limit (not recommended)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
