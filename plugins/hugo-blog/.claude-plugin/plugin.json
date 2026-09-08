@@ -1,5 +1,6 @@
 {
   "name": "hugo-blog",
+  "version": "0.1.0",
   "description": "Author Hugo blog posts with enforced conventions: front matter validation, multilingual translationKey parity, cover image checks, and a build gate.",
   "author": {
     "name": "SaaSForge s.r.o.",

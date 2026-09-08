@@ -34,6 +34,9 @@ class TestManifests(unittest.TestCase):
             plugin = json.load(fh)
         self.assertEqual(plugin["name"], "hugo-blog")
         self.assertIn("description", plugin)
+        # agnix flags a missing `version` as a recommended-field violation.
+        # Consumers of a growing marketplace need to know what they installed.
+        self.assertRegex(plugin.get("version", ""), r"^\d+\.\d+\.\d+$")
 
 
 if __name__ == "__main__":
