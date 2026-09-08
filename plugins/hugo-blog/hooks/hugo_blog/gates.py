@@ -43,13 +43,21 @@ def gate_front_matter(path, cfg):
     return problems
 
 
+def is_post(path):
+    """True when a Markdown file is a post rather than a Hugo section index.
+
+    Hugo treats `_index.md` as list-page front matter, so it carries none of a
+    post's required keys. Both run_all branches must agree on this or the hook
+    blocks on files a directory scan would have skipped.
+    """
+    name = os.path.basename(path)
+    return name.endswith(".md") and not name.startswith("_")
+
+
 def _slugs(directory):
     if not os.path.isdir(directory):
         return set()
-    return {
-        f[:-3] for f in os.listdir(directory)
-        if f.endswith(".md") and not f.startswith("_")
-    }
+    return {f[:-3] for f in os.listdir(directory) if is_post(f)}
 
 
 def gate_language_parity(site_root, cfg):
@@ -154,6 +162,8 @@ def run_all(site_root, cfg, changed_path=None, include_build=False, notices=None
     """
     problems = []
     if changed_path:
+        if not is_post(changed_path):
+            return []
         problems += gate_front_matter(changed_path, cfg)
         problems += gate_cover_image(changed_path, site_root, cfg)
     else:
@@ -162,7 +172,7 @@ def run_all(site_root, cfg, changed_path=None, include_build=False, notices=None
             if not os.path.isdir(directory):
                 continue
             for name in sorted(os.listdir(directory)):
-                if name.endswith(".md") and not name.startswith("_"):
+                if is_post(name):
                     full = os.path.join(directory, name)
                     problems += gate_front_matter(full, cfg)
                     problems += gate_cover_image(full, site_root, cfg)

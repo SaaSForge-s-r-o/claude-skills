@@ -1,0 +1,17 @@
+{
+  "description": "Validate Hugo blog posts against configured gates on write",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/post_write_hook.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
