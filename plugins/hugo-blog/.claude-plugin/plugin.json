@@ -1,0 +1,8 @@
+{
+  "name": "hugo-blog",
+  "description": "Author Hugo blog posts with enforced conventions: front matter validation, multilingual translationKey parity, cover image checks, and a build gate.",
+  "author": {
+    "name": "SaaSForge s.r.o.",
+    "email": "info@saasforge.cz"
+  }
+}

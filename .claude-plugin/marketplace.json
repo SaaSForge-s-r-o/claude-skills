@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-skills",
+  "description": "Claude Code plugins from SaaSForge s.r.o.",
+  "owner": {
+    "name": "SaaSForge s.r.o.",
+    "email": "info@saasforge.cz"
+  },
+  "plugins": [
+    {
+      "name": "hugo-blog",
+      "description": "Author Hugo blog posts with enforced conventions: front matter validation, multilingual translationKey parity, cover image checks, and a build gate.",
+      "author": {
+        "name": "SaaSForge s.r.o.",
+        "email": "info@saasforge.cz"
+      },
+      "source": "./plugins/hugo-blog",
+      "category": "productivity",
+      "homepage": "https://github.com/SaaSForge-s-r-o/claude-skills/tree/main/plugins/hugo-blog"
+    }
+  ]
+}
