@@ -17,6 +17,17 @@
       "source": "./plugins/hugo-blog",
       "category": "productivity",
       "homepage": "https://github.com/SaaSForge-s-r-o/claude-skills/tree/main/plugins/hugo-blog"
+    },
+    {
+      "name": "slo-as-code",
+      "description": "Define service level objectives as code and check them: burn-rate factors for the SLO period, promtool scenarios that really count their errors, rules that have scenarios, and the promtool and Terraform test gates.",
+      "author": {
+        "name": "SaaSForge s.r.o.",
+        "email": "info@saasforge.cz"
+      },
+      "source": "./plugins/slo-as-code",
+      "category": "development",
+      "homepage": "https://github.com/SaaSForge-s-r-o/claude-skills/tree/main/plugins/slo-as-code"
     }
   ]
 }
