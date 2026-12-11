@@ -17,6 +17,7 @@ covered by tests in CI.
 | Plugin | Version | What it does |
 |---|---|---|
 | [hugo-blog](plugins/hugo-blog) | 0.1.0 | Authors Hugo blog posts with enforced conventions: front matter validation, multilingual `translationKey` parity, cover image checks, and a build gate |
+| [slo-as-code](plugins/slo-as-code) | 0.1.0 | Defines service level objectives as code and checks them: burn-rate factors for the SLO period, promtool scenarios that really count their errors, rules that have scenarios, and the promtool and Terraform gates |
 
 ## Why gates instead of instructions
 
